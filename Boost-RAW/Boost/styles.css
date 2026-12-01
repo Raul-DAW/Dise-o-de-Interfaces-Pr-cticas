@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&display=swap');
+/******************************************************
+ Tokens
+****************************************/
+
+:root{
+    --orange-gradient: #ff720d;
+    --orange-dark: #8a2e00;
+    --yellow-gradient: #fac70f;
+    --color-blue: #76bdde;
+
+    /*Degradados de los cards de sabores*/
+    --flavor-berry: linear-gradient(145deg, #a3144d 0%,  #5e081e 100%);
+    --flavor-cherry: linear-gradient(145deg, #d80e1b 0%,  #79130c 100%);
+    --flavor-mango: linear-gradient(145deg, #ff8d0a 0%,  #e6a100 100%);
+}
+/**********************
+  RESET
+*************************/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth; /*Scroll suave*/
+    scroll-padding-top: 7rem; /*Deja un hueco al principio de cadsa sección para que el hheader no tape el nombre de sección cuando se mueva*/
+}
+
+body{
+  font-family: "Manrope", sans-serif;
+  color: black;
+  background-color: white;
+  line-height: 1.55;
+  /*Evitar que la página se desplace por debajo cuando el menú hamburguesa está desplegado*/
+
+  &.menu-open{
+    overflow: hidden;
+  }
+}
+
+/***************************************
+Regular Styylessssssssssssssssssssssssss
+***********************************/
+
+h1, h2{
+    font-family: "Fraunces", sans-serif;
+    letter-spacing: .12rem;
+    line-height: 1.1;
+}
+
+h1{
+    font-size: clamp(2rem, 1rem + 3.333vw, 5rem);
+    text-align: center;
+}
+
+h2{
+    font-size: clamp(1.8rem, 1.4rem + 1.333vw, 3rem);
+}
+
+.eyebrow{
+    --border-color: rgba(255, 255, 255, .15);
+    --backcolor: rgba(255, 255, 255, .4);
+
+
+    /*centramos verticalmente el punto del psudoelemento con el texto del eyebrow*/
+    display: flex;
+    align-items: center;
+    gap: .50rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: .4rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--backcolor);
+    color: white;
+    text-transform: uppercase;
+    font-size: .62rem;
+    letter-spacing: .12rem;
+    font-weight: 600;
+
+    &::before{
+        content: "";
+        width: 5px;
+        height: 5px;
+        flex: 0 0 auto; /*al ser un item flexible hay que obligarlo a que no se encoja nunca*/
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+}
+
+.eyebrow-dark{
+    --border-color: rgba(255, 115, 15, .9);
+    --backcolor: rgba(255, 115, 15, .3);
+
+    color: var(--orange-gradient);
+
+
+}
+
+p{
+    max-width: 46ch;
+    text-wrap: pretty;
+}
+
+/************
+Barra de progreso
+****************/
+
+#progress {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--orange-gradient);
+
+    animation: progress-bar linear forwards;
+}
