@@ -118,4 +118,5 @@ Barra de progreso
     background-color: var(--orange-gradient);
 
     animation: progress-bar linear forwards;
+    /*iffeh*/
 }
