@@ -1851,42 +1851,113 @@ body.menu-open {
 
 /*----------------------------------------------FAQ------------------------------------------------*/
 
-.faq{
+/*---------------------- FAQ ----------------------*/
+
+.faq {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+    margin-top: clamp(4rem, 2.667rem + 4.444vw, 8rem);
+    padding-top: clamp(4rem, 2.667rem + 4.444vw, 8rem);
+    border-top: 1px solid var(--line);
 
+    .faq__intro {
 
-    .eyebrow {
-    display: flex;
-    align-items:center;
-    gap: .75rem;
-    text-transform: uppercase;
-    font-size: .75rem;
-    letter-spacing: .15rem;
+        .eyebrow {
+            margin-bottom: 1rem;
+        }
 
-    }
-    
-    span {
-        color: var(--mustard);
-    }
+        h3 {
+            text-transform: uppercase;
+            font-size: clamp(1.6rem, 1.267rem + 1.111vw, 2.6rem);
+        }
 
-    &::before {
-        content: "";
-        display: block;
-        width: 2rem;
-        height: 1px;
-        background: var(--mustard);
-    }
-
-    .faq__list{
-        border-top: 1px solid var(--line);
-
-        .faq-item{
-            border-bottom: 1px solid var();
+        p:not(.eyebrow) {
+            font-size: .75rem;
+            color: var(--note);
+            line-height: 1.5;
+            grid-column: 2 / 3;
+            max-width: 50ch;
+            margin-top: 1rem;
         }
     }
 
+    .faq__list {
+        border-top: 1px solid var(--line);
 
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+            padding-block: 1rem;
+
+            display: block;
+            interpolate-size: allow-keywords;
+
+            summary {
+                font-weight: 500;
+                list-style: none;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                cursor: pointer;
+
+                /* Icono + */
+                &::after {
+                    content: "+";
+                    font-size: 1.5rem;
+                    font-weight: 300;
+                    transition: transform .2s ease-in-out,
+                                color .3s ease;
+                }
+
+                /* Quitar el triángulo en Safari */
+                &::-webkit-details-marker {
+                    display: none;
+                }
+
+                &:hover {
+                    &::after {
+                        color: var(--mustard);
+                    }
+                }
+            }
+
+            /* Cuando se abre la pregunta */
+            &[open] summary::after {
+                transform: rotate(45deg);
+                color: rgb(193, 22, 22);
+            }
+
+            /* Texto de la respuesta */
+            p {
+                font-size: .75rem;
+                color: var(--note);
+                line-height: 1.5;
+                margin-top: 1rem;
+                max-width: 90%;
+            }
+
+            /* Animación de apertura y cierre */
+            @media (prefers-reduced-motion: no-preference) {
+
+                &::details-content {
+                    block-size: 0;
+                    overflow: hidden;
+                    transition: block-size .5s ease-in-out,
+                                content-visibility .5s ease allow-discrete;
+                }
+
+                &[open]::details-content {
+                    block-size: auto;
+                }
+            }
+        }
+    }
+
+    /* Responsive para móviles */
+    @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /*--------------------------------Footer-------------------------------------------*/
