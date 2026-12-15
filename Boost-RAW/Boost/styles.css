@@ -244,7 +244,13 @@ nav {
         & a{
             text-decoration: none;
             text-transform: uppercase;
+            font-weight: 900;
+            
         }
     }
  }
+}
+
+.cart-panel{
+    display: none;
 }
